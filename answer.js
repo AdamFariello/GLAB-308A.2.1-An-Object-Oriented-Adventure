@@ -13,6 +13,10 @@ const adventurer = {
 			inventory: ["small hat", "sunglasses"]
 		}
 		*/
+	},
+	roll (mod = 0) {
+		const result = Math.floor(Math.random() * 20) + 1 + mod;
+		console.log(`${this.name} rolled a ${result}.`);
 	}
 };
 
@@ -32,3 +36,9 @@ const companion = {
 //console.log(adventurer.companion)
 adventurer.companion["companion"] = companion 
 console.log(adventurer.companion)
+
+/*
+for (let i = 0; i < 4; i++) {
+	adventurer.roll()
+}
+*/
