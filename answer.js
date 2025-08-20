@@ -35,13 +35,15 @@ const companion = {
 }
 //console.log(adventurer.companion)
 //adventurer.companion["companion"] = companion 
-//console.log(adventurer.companion)
+console.log("ORIGINAL PART 1") // TODO: remove
+console.log(adventurer.companion)
 
 /*
 for (let i = 0; i < 4; i++) {
 	adventurer.roll()
 }
 */
+
 
 
 
@@ -52,7 +54,7 @@ class Character {
 		this.health = 100;
 		this.inventory = [];
 
-		//TODO: figure out if this should be in constructor or not
+		//TODO: figure out if this should be in constructor or not (answered in pt.3?)
 		//TODO: note difference in putting the function in here vs. outside
 		this.roll = function(mod = 0) {
 			const result = Math.floor(Math.random() * 20) + 1 + mod;
@@ -67,12 +69,74 @@ class Character {
 	}
 	*/
 }
-const robin = new Character("Robin");
-robin.inventory = ["sword", "potion", "artifact"];
-robin.companion = new Character("Leo");
-robin.companion.type = "Cat";
-robin.companion.companion = new Character("Frank");
-robin.companion.companion.type = "Flea";
-robin.companion.companion.inventory = ["small hat", "sunglasses"];
+function declareRobin() {
+	const robin = new Character("Robin");
+	robin.inventory = ["sword", "potion", "artifact"];
+	robin.companion = new Character("Leo");
+	robin.companion.type = "Cat";
+	robin.companion.companion = new Character("Frank");
+	robin.companion.companion.type = "Flea";
+	robin.companion.companion.inventory = ["small hat", "sunglasses"];
+	return robin;
+}
+//declareRobin().roll() //TEST FUNCTION
 
-robin.roll() //TEST FUNCTION
+
+
+
+// Part 3
+class Adventurer extends Character {
+	constructor (name, role, companion = null) {
+		super(name);
+		// Adventurers have specialized roles.
+		this.role = role;
+		// Every adventurer starts with a bed and 50 gold coins.
+		this.inventory.push("bedroll", "50 gold coins"); //TODO: figure if req. to keep
+		this.companion = companion
+	}
+
+	// Adventurers have the ability to scout ahead of them.
+	scout () {
+		console.log(`${this.name} is scouting ahead...`);
+		super.roll();
+	}
+	
+	setInventory(inventory) {
+		this.inventory = inventory
+	}
+}
+//TODO: figure out how you answer the question
+// 	>What else should an adventurer be able to do? 
+// 	>What other properties should they have?'
+
+
+//TODO: figure out what methods they could possible be talking about with companion class
+//TODO: figure if the companion class is suppose to take a class as a paramater
+//		(using their companion piece in it)
+//
+//
+
+class Companion extends Character {
+	constructor(name, type, inventory = [], companion = null) {
+		super(name);
+		this.type = type;
+		this.companion = companion;
+	}
+}
+const companionFlea = new Companion("Frank", "Flea")
+const companionCat = new Companion("Leo", "Cat", ["small hat", "sunglasses"], companionFlea)
+
+console.log("PART 3 SPIN OF IT")
+//console.log(companionFlea)
+console.log(companionCat)
+
+//TODO: figure out if you are trying to match previous prints, or just whatev?
+//		Example: can companion=null be a field, or should it just not exist, like
+//				 for the flea class?
+const adventurerRobin = new Adventurer("Robin", "adventurer", companionCat)
+console.log(adventurerRobin )
+
+
+
+
+// PART 4
