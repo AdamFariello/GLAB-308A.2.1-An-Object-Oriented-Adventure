@@ -2,7 +2,18 @@
 const adventurer = {
 	name: "Robin",
 	health: 10,
-	inventory: ["sword", "potion", "artifact"]
+	inventory: ["sword", "potion", "artifact"],
+	companion: {
+		name: "Leo",
+		type: "Cat"
+		/*
+		companion {
+			name: "Frank",
+			type: "Flea",
+			inventory: ["small hat", "sunglasses"]
+		}
+		*/
+	}
 };
 
 function listAllInventory() {
@@ -11,4 +22,13 @@ function listAllInventory() {
 		console.log(i);
 	}
 }
-listAllInventory();
+//listAllInventory();
+
+const companion = {
+	name: "Frank",
+	type: "Flea",
+	inventory: ["small hat", "sunglasses"]
+}
+//console.log(adventurer.companion)
+adventurer.companion["companion"] = companion 
+console.log(adventurer.companion)
