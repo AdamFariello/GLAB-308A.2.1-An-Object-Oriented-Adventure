@@ -97,6 +97,10 @@ class Adventurer extends Character {
 		static ROLES = ["Fighter", "Healer", "Wizard"];
 
 		if (ROLES.includes(role)) role = null; //TODO: figure out what to do with it
+
+		this.roll = function(mod = 0) {
+			return Math.floor(Math.random() * 20) + 1 + mod;
+		}
 	}
 
 	// Adventurers have the ability to scout ahead of them.
@@ -107,6 +111,38 @@ class Adventurer extends Character {
 	
 	setInventory(inventory) {
 		this.inventory = inventory
+	}
+
+	duel(Adventurer) {
+		while (this.health < 51 || Adventurer.health < 51) {
+			let playerRoll = this.roll();
+			console.log("Player's roll: " + playerRoll);
+			let enemyRoll = Adventurer.roll();
+			console.log("Enemy's roll: " + enemyRoll);
+	
+			if (playerRoll > enemyRoll) {
+				console.log("Player wins this round!");
+				Adventurer.health -= 1;
+			} else {
+				console.log("Enemy wins this round!");
+				this.health -= 1;
+			}
+	
+			console.log("Current health");
+			console.log("Player's: " + player.health)
+			console.log("Enemy's: " + Adventurer.health)
+		}
+
+		if (this.health > 50 && Adventurer.health > 50) {
+			console.log("draw");
+		} else if ( this.health > 50 ) {
+			console.log("Plater wins!")
+		} else if ( Adventurer.health > 50) {
+			console.log("Enemy wins!")
+		} else {
+			//TODO tomorrow: figure out if this is a real case (prob not)
+			console.log("ERROR: NOT MEANT TO BE HERE")
+		}
 	}
 }
 //TODO: figure out how you answer the question
@@ -161,3 +197,5 @@ class AdventurerFactory {
 }
 const healers = new AdventurerFactory("Healer");
 const robin = healers.generate("Robin");
+
+
