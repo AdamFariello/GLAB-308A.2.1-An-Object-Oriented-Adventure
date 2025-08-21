@@ -53,6 +53,7 @@ class Character {
 		this.name = name;
 		this.health = 100;
 		this.inventory = [];
+		static MAX_HEALTH = 100 //PART 4
 
 		//TODO: figure out if this should be in constructor or not (answered in pt.3?)
 		//TODO: note difference in putting the function in here vs. outside
@@ -92,7 +93,10 @@ class Adventurer extends Character {
 		this.role = role;
 		// Every adventurer starts with a bed and 50 gold coins.
 		this.inventory.push("bedroll", "50 gold coins"); //TODO: figure if req. to keep
-		this.companion = companion
+		this.companion = companion;
+		static ROLES = ["Fighter", "Healer", "Wizard"];
+
+		if (ROLES.includes(role)) role = null; //TODO: figure out what to do with it
 	}
 
 	// Adventurers have the ability to scout ahead of them.
@@ -138,5 +142,22 @@ console.log(adventurerRobin )
 
 
 
-
-// PART 4
+// PART 5
+class AdventurerFactory {
+	constructor (role) {
+		this.role = role;
+		this.adventurers = [];
+	}
+	generate (name) {
+		const newAdventurer = new Adventurer(name, this.role);
+		this.adventurers.push(newAdventurer);
+	}
+	findByIndex (index) {
+		return this.adventurers[index];
+	}
+	findByName (name) {
+		return this.adventurers.find((a) => a.name === name);
+	}
+}
+const healers = new AdventurerFactory("Healer");
+const robin = healers.generate("Robin");
